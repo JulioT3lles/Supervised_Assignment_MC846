@@ -14,7 +14,15 @@ def main():
     parser.add_argument("--skip-train", action="store_true", help="Usa modelos salvos em outputs/models/")
     args = parser.parse_args()
 
-    models_ready = Path("outputs/models/cnn.joblib").exists() and Path("outputs/models/cnn.joblib").stat().st_size > 1000
+    required = [
+        "baseline_dummy", "logreg", "cart", "random_forest",
+        "gradient_boosting", "svm_rbf", "svm_rbf_calibrated", "cnn",
+    ]
+    models_ready = all(
+        (Path(f"outputs/models/{m}.joblib").exists()
+         and Path(f"outputs/models/{m}.joblib").stat().st_size > 1000)
+        for m in required
+    )
     if not args.skip_train or not models_ready:
         run_sec4_pipeline()
     run_sec5_evaluation()
