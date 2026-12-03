@@ -30,6 +30,12 @@ def run_sec5_interpretability():
     mda_vec = perm.importances_mean
     mda = mda_vec.reshape(28, 28)
     # Salvar heatmap em "outputs/figures/mapa_mda.pdf"
+    
+
+    logreg = joblib.load("outputs/models/logreg.joblib")
+    mean_abs_beta = np.abs(logreg.named_steps["clf"].coef_).mean(axis=0, keepdims=True)
+    beta_28x28 = logreg.named_steps["var"].inverse_transform(mean_abs_beta).reshape(28, 28)
+    # Salvar heatmap em "outputs/figures/mapa_betas_linear.pdf"
 
 
 
