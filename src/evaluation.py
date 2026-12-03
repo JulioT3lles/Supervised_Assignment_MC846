@@ -14,3 +14,10 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import label_binarize
 from data_loader import SEED, load_kmnist
+
+def bootstrap_ci(y_true, y_pred, metric_fn, n_boot=1000, seed=SEED):
+    rng = np.random.default_rng(seed)
+    scores = [metric_fn(y_true[idx], y_pred[idx])
+              for idx in (rng.integers(0, len(y_true), size=len(y_true)) for _ in range(n_boot))]
+    return float(np.percentile(scores, 2.5)), float(np.percentile(scores, 97.5))
+
