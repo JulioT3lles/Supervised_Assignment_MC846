@@ -35,3 +35,25 @@ def brier_and_ece(y_true, probs, n_bins=10):
             ece += (m.sum() / len(y_true)) * abs(am - cm)
             b_conf.append(cm); b_acc.append(am)
     return brier, float(ece), b_conf, b_acc
+
+MODELS = [
+    ("baseline_dummy", "Baseline Ingênua"),
+    ("logreg", "Regressão Logística (L2)"),
+    ("cart", "Árvore CART (Podada)"),
+    ("random_forest", "Random Forest"),
+    ("gradient_boosting", "Gradient Boosting (LightGBM)"),
+    ("svm_rbf_calibrated", "SVM (Kernel RBF)"),
+    ("cnn", "CNN"),
+]
+
+for key, label in MODELS:
+    model = joblib.load(f"outputs/models/{key}.joblib")
+    if key == "cnn":
+        _ = model.predict_proba(X_test[:64])  # warm-up PyTorch fora do cronômetro
+
+    t0 = time.perf_counter()
+    probs = model.predict_proba(X_test)
+    latency_ms_1k = ((time.perf_counter() - t0) * 1000.0) / (len(X_test) / 1000.0)
+    y_pred = probs.argmax(axis=1)
+    # Calcular accuracy, macro_f1, bootstrap_ci (B=1000), roc_auc_score (ovr/macro) e log_loss
+
