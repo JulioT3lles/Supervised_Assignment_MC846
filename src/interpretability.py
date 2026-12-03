@@ -39,5 +39,21 @@ def run_sec5_interpretability():
 
 
 
+    top2 = np.argsort(mda_vec)[::-1][:2]
+    coords = [(int(idx // 28), int(idx % 28)) for idx in top2]
+
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+    PartialDependenceDisplay.from_estimator(
+        lgbm, X_sub[:1000], features=list(top2), target=2, ax=axes, random_state=SEED
+    )
+    for ax, (r, c) in zip(axes, coords):
+        ax.set_xlabel(f"Intensidade do pixel ({r}, {c})")
+    plt.tight_layout()
+    plt.savefig("outputs/figures/pdp_top2_pixels.pdf", bbox_inches="tight")
+    plt.close(fig)
+    # Salvar coords e top2 em "outputs/metrics/sec5_interpretability.json"
+
+
+
 if __name__ == "__main__":
     run_sec5_interpretability()
