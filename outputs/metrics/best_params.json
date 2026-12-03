@@ -1,0 +1,54 @@
+{
+  "logreg": {
+    "strategy": "GridSearchCV (5-Fold Estratificado)",
+    "params": {
+      "clf__C": 0.01
+    },
+    "cv_acc": 0.8211
+  },
+  "cart": {
+    "strategy": "GridSearchCV (5-Fold Estratificado)",
+    "params": {
+      "ccp_alpha": 0.0001,
+      "max_depth": 20
+    },
+    "cv_acc": 0.7607
+  },
+  "random_forest": {
+    "strategy": "RandomizedSearchCV (5-Fold Estratificado)",
+    "params": {
+      "n_estimators": 150,
+      "max_features": "sqrt",
+      "max_depth": null
+    },
+    "cv_acc": 0.9383
+  },
+  "svm_rbf": {
+    "strategy": "GridSearchCV (Holdout Estratificado 50k/10k)",
+    "params": {
+      "clf__C": 5.0,
+      "clf__gamma": "scale"
+    },
+    "val_acc": 0.9628
+  },
+  "gradient_boosting": {
+    "strategy": "RandomizedSearchCV (Holdout Estratificado 50k/10k)",
+    "params": {
+      "num_leaves": 31,
+      "n_estimators": 150,
+      "max_depth": 10,
+      "learning_rate": 0.1
+    },
+    "val_acc": 0.9533
+  },
+  "cnn": {
+    "strategy": "Random Search (Holdout Estratificado 50k/10k, 8 épocas)",
+    "params": {
+      "lr": 0.0005,
+      "dropout": 0.2,
+      "weight_decay": 0.0001,
+      "epochs": 12
+    },
+    "val_acc_8ep": 0.9817
+  }
+}
