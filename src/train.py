@@ -412,7 +412,7 @@ def run_sec4_pipeline():
         # Salva versão calibrada da SVM usando o modelo ajustado nos 50k + validação de 10k
         if name == "svm_rbf":
             pbar_models.set_postfix_str("svm_rbf: calibrando Platt Scaling em X_val")
-            cal_svm = fit_calibrated_svm(clone(model).fit(X_tr, y_tr), X_val, y_val)
+            cal_svm = fit_calibrated_svm(model, X_val, y_val)
             joblib.dump(cal_svm, "outputs/models/svm_rbf_calibrated.joblib")
 
         # Retreino final nos 60.000 exemplos medindo tempo total de ajuste
