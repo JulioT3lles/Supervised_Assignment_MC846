@@ -14,3 +14,24 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import label_binarize
 from data_loader import SEED, load_kmnist
+
+
+def run_sec5_interpretability():
+    lgbm = joblib.load("outputs/models/gradient_boosting.joblib")
+
+    # 1a. MDI real por ganho de impureza
+    mdi = lgbm.booster_.feature_importance(importance_type="gain").astype(float)
+    mdi = (mdi / mdi.sum()).reshape(28, 28)
+    # Salvar heatmap em "outputs/figures/mapa_mdi.pdf"
+
+    # 1b. MDA com subamostra estratificada de 2.000 amostras do teste (rápido e estável)
+    _, X_sub, _, y_sub = train_test_split(X_test, y_test, test_size=2000, stratify=y_test, random_state=SEED)
+    perm = permutation_importance(lgbm, X_sub, y_sub, n_repeats=5, random_state=SEED, n_jobs=-1)
+    mda_vec = perm.importances_mean
+    mda = mda_vec.reshape(28, 28)
+    # Salvar heatmap em "outputs/figures/mapa_mda.pdf"
+
+
+
+if __name__ == "__main__":
+    run_sec5_interpretability()
