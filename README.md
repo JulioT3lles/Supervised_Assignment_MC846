@@ -14,3 +14,4 @@ uv run python src/main.py --skip-train
 
 # 3. (Opcional) Abrir o notebook de validação do Gate de Sanidade
 uv run --with jupyter jupyter lab
+```
