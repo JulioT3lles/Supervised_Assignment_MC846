@@ -51,7 +51,7 @@ def run_sec5_interpretability():
         X_test, y_test, test_size=2000, stratify=y_test, random_state=SEED
     )
     perm = permutation_importance(
-        lgbm, X_sub, y_sub, n_repeats=5, scoring="accuracy", random_state=SEED, n_jobs=-1
+        lgbm, X_sub, y_sub, n_repeats=5, scoring="accuracy", random_state=SEED, n_jobs=1
     )
     mda_vec = perm.importances_mean
     save_heatmap_28x28(
