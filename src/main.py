@@ -18,15 +18,19 @@ def main():
         "baseline_dummy", "logreg", "cart", "random_forest",
         "gradient_boosting", "svm_rbf", "svm_rbf_calibrated", "cnn",
     ]
-    models_ready = all(
-        (Path(f"outputs/models/{m}.joblib").exists()
-         and Path(f"outputs/models/{m}.joblib").stat().st_size > 1000)
-        for m in required
-    )
+    def is_real_model(path: Path) -> bool:
+        if not path.exists() or path.stat().st_size == 0:
+            return False
+        with path.open("rb") as f:
+            return not f.read(40).startswith(b"version https://git-lfs")
+
+    models_ready = all(is_real_model(Path(f"outputs/models/{m}.joblib")) for m in required)
+    
     if not args.skip_train or not models_ready:
         run_sec4_pipeline()
     run_sec5_evaluation()
     run_sec5_interpretability()
+
 
 if __name__ == "__main__":
     main()
