@@ -1,0 +1,33 @@
+{
+  "mda_sample_size": 2000,
+  "mda_n_repeats": 5,
+  "pdp_target_class": 2,
+  "top2_mda": [
+    {
+      "feature_idx": 547,
+      "row": 19,
+      "col": 15,
+      "mda_mean": 0.0023
+    },
+    {
+      "feature_idx": 622,
+      "row": 22,
+      "col": 6,
+      "mda_mean": 0.0023
+    }
+  ],
+  "top2_mdi": [
+    {
+      "feature_idx": 333,
+      "row": 11,
+      "col": 25,
+      "mdi_rel": 0.018754
+    },
+    {
+      "feature_idx": 361,
+      "row": 12,
+      "col": 25,
+      "mdi_rel": 0.016013
+    }
+  ]
+}

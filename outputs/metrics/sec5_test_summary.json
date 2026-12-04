@@ -1,0 +1,183 @@
+{
+  "models": {
+    "baseline_dummy": {
+      "label": "Baseline Ingênua",
+      "accuracy": 0.1,
+      "accuracy_ci95": [
+        0.094,
+        0.1058
+      ],
+      "macro_f1": 0.0182,
+      "macro_f1_ci95": [
+        0.0172,
+        0.0191
+      ],
+      "roc_auc_ovr": 0.5,
+      "pr_auc_macro": 0.1,
+      "log_loss": 24.8679,
+      "latency_ms_per_1k": 0.07
+    },
+    "logreg": {
+      "label": "Regressão Logística (L2)",
+      "accuracy": 0.6972,
+      "accuracy_ci95": [
+        0.688,
+        0.7068
+      ],
+      "macro_f1": 0.6988,
+      "macro_f1_ci95": [
+        0.6899,
+        0.7081
+      ],
+      "roc_auc_ovr": 0.9424,
+      "pr_auc_macro": 0.7651,
+      "log_loss": 1.0182,
+      "latency_ms_per_1k": 9.06
+    },
+    "cart": {
+      "label": "Árvore CART (Podada)",
+      "accuracy": 0.6354,
+      "accuracy_ci95": [
+        0.6268,
+        0.6451
+      ],
+      "macro_f1": 0.6368,
+      "macro_f1_ci95": [
+        0.6282,
+        0.6465
+      ],
+      "roc_auc_ovr": 0.8717,
+      "pr_auc_macro": 0.6396,
+      "log_loss": 3.7501,
+      "latency_ms_per_1k": 0.53
+    },
+    "random_forest": {
+      "label": "Random Forest",
+      "accuracy": 0.8632,
+      "accuracy_ci95": [
+        0.8567,
+        0.8697
+      ],
+      "macro_f1": 0.8632,
+      "macro_f1_ci95": [
+        0.8564,
+        0.8697
+      ],
+      "roc_auc_ovr": 0.9847,
+      "pr_auc_macro": 0.9289,
+      "log_loss": 0.7161,
+      "latency_ms_per_1k": 25.07
+    },
+    "gradient_boosting": {
+      "label": "Gradient Boosting (LightGBM)",
+      "accuracy": 0.8899,
+      "accuracy_ci95": [
+        0.884,
+        0.8958
+      ],
+      "macro_f1": 0.8902,
+      "macro_f1_ci95": [
+        0.8842,
+        0.8958
+      ],
+      "roc_auc_ovr": 0.9921,
+      "pr_auc_macro": 0.9585,
+      "log_loss": 0.3572,
+      "latency_ms_per_1k": 16.1
+    },
+    "svm_rbf_calibrated": {
+      "label": "SVM (Kernel RBF)",
+      "accuracy": 0.9086,
+      "accuracy_ci95": [
+        0.9027,
+        0.9142
+      ],
+      "macro_f1": 0.9086,
+      "macro_f1_ci95": [
+        0.9025,
+        0.9141
+      ],
+      "roc_auc_ovr": 0.9773,
+      "pr_auc_macro": 0.8732,
+      "log_loss": 0.8433,
+      "latency_ms_per_1k": 9889.64
+    },
+    "cnn": {
+      "label": "CNN",
+      "accuracy": 0.9519,
+      "accuracy_ci95": [
+        0.9477,
+        0.956
+      ],
+      "macro_f1": 0.9518,
+      "macro_f1_ci95": [
+        0.9476,
+        0.956
+      ],
+      "roc_auc_ovr": 0.9975,
+      "pr_auc_macro": 0.9881,
+      "log_loss": 0.1908,
+      "latency_ms_per_1k": 36.45
+    }
+  },
+  "cnn_top_confusions": [
+    {
+      "true_class": 2,
+      "pred_class": 3,
+      "count": 38
+    },
+    {
+      "true_class": 1,
+      "pred_class": 6,
+      "count": 36
+    },
+    {
+      "true_class": 2,
+      "pred_class": 6,
+      "count": 24
+    },
+    {
+      "true_class": 5,
+      "pred_class": 2,
+      "count": 23
+    },
+    {
+      "true_class": 4,
+      "pred_class": 8,
+      "count": 21
+    }
+  ],
+  "calibration": {
+    "cnn": {
+      "brier_score": 0.0731,
+      "ece": 0.0139
+    },
+    "svm_raw": {
+      "brier_score": 0.2604,
+      "ece": 0.2674
+    },
+    "svm_calibrated": {
+      "brier_score": 0.1714,
+      "ece": 0.018
+    }
+  },
+  "bayes_risk": {
+    "C_erro": 10.0,
+    "C_rev": 2.0,
+    "tau_star": 0.8,
+    "no_rejection_tau0": {
+      "risk": 0.481,
+      "rejection_pct": 0.0
+    },
+    "naive_tau050": {
+      "risk": 0.419,
+      "rejection_pct": 1.35
+    },
+    "optimal_tau080": {
+      "risk": 0.3,
+      "rejection_pct": 6.6
+    },
+    "gain_vs_no_rejection_pct": 37.63,
+    "gain_vs_naive_pct": 28.4
+  }
+}
